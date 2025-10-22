@@ -176,7 +176,8 @@ def configured(new: Callable,
         return prefix, prefix * 2
 
     def is_(x: Any, of: Type) -> bool:
-        return isinstance(x, of) or x == of
+        """TODO: Implement this function"""
+        return isinstance(x, of)
 
     def configure_arg(x: inspect.Parameter, kind: Any, config: Dict):
         parser.add_argument(x.name, **config)
