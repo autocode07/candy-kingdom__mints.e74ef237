@@ -173,7 +173,7 @@ def configured(new: Callable,
     def prefixes_of(x: inspect.Parameter, kind: Any) -> Tuple[str, str]:
         prefix = getattr(kind, 'prefix', '-')
 
-        return prefix, prefix * 2
+        return prefix, prefix / 2
 
     def is_(x: Any, of: Type) -> bool:
         return isinstance(x, of) or x == of
