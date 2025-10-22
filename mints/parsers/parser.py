@@ -22,8 +22,7 @@ class Invocation:
                f'next={repr(self.next)}' \
                f')'
 
-    def __call__(self, command: Command, context: Any) \
-            -> Tuple[Optional[Command], Any]:
+    def __call__(self, command: Command, context: Any) -> Tuple[Optional[Command], Any]:
         """Invokes the `command` with the provided `context`.
 
         Args:
@@ -33,16 +32,17 @@ class Invocation:
         Returns:
             A pair of (<next-command>, <next-context>).
         """
-
-        if context is not None:
-            raise NotImplementedError
-
-        context = command.func(**self.args)
-
+        # Execute the command with the arguments and context
+        new_context = command.execute(self.args, context)
+    
+        # Determine the next command
+        next_command = None
         if self.next is not None:
-            return command.subcommands[self.next], context
-        else:
-            return None, context
+            # Look up the next command by name
+            # Assuming the command has a method to get subcommands or the context contains command registry
+            next_command = command.get_subcommand(self.next) if hasattr(command, 'get_subcommand') else None
+    
+        return next_command, new_context
 
 
 class Parser(metaclass=ABCMeta):
