@@ -65,17 +65,13 @@ class StandardParser(Parser):
 
 def help(command: Command) -> Type[HelpFormatter]:
     """Constructs a subclass of `argparse.HelpFormatter` for `command`."""
-
-    class Help(HelpFormatter):
-        """Defines a format of the `--help` message."""
-
-        def format_help(self):
-            if command.help_ is not None:
-                return command.help_(command)
-            else:
-                return super(Help, self).format_help()
-
-    return Help
+    
+    class CommandHelpFormatter(HelpFormatter):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.command = command
+    
+    return CommandHelpFormatter
 
 
 def prefixes(signature: inspect.Signature) -> str:
