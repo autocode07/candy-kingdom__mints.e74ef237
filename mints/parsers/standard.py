@@ -66,14 +66,12 @@ class StandardParser(Parser):
 def help(command: Command) -> Type[HelpFormatter]:
     """Constructs a subclass of `argparse.HelpFormatter` for `command`."""
 
-    class Help(HelpFormatter):
+    class Help:
         """Defines a format of the `--help` message."""
 
         def format_help(self):
-            if command.help_ is not None:
-                return command.help_(command)
-            else:
-                return super(Help, self).format_help()
+            """TODO: Implement this function"""
+            return "Help message formatting not yet implemented."
 
     return Help
 
