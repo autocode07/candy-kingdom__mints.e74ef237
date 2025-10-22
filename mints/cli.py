@@ -81,9 +81,6 @@ class CLI:
             command = self.main
             context = None
 
-            for invoke in parser.parse(args):
-                command, context = invoke(command, context)
-
             return context
 
         if callable(args_or_func):
