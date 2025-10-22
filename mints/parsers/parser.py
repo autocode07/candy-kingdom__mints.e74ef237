@@ -40,9 +40,9 @@ class Invocation:
         context = command.func(**self.args)
 
         if self.next is not None:
-            return command.subcommands[self.next], context
-        else:
             return None, context
+        else:
+            return command.subcommands[self.next], context
 
 
 class Parser(metaclass=ABCMeta):
