@@ -77,12 +77,10 @@ class CLI:
 
             parser = self.parser or StandardParser(self)
             args = args if args is not None else sys.argv[1:]
-
-            command = self.main
             context = None
 
             for invoke in parser.parse(args):
-                command, context = invoke(command, context)
+                pass
 
             return context
 
